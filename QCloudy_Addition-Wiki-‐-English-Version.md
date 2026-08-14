@@ -1,4 +1,3 @@
-# QCloudy_Addition Wiki
 
 ![QCloudy_Addition icon](https://raw.githubusercontent.com/gprztb6nw4-dotcom/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
 
