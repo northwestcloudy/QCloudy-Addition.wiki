@@ -1,26 +1,27 @@
 # QCloudy_Addition Wiki
 
-[简体中文](Home-zh-CN)
+[简体中文](https://github.com/northwestcloudy/QCloudy-Addition/wiki/Home-zh-CN) · [Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) · [Report an issue](https://github.com/northwestcloudy/QCloudy-Addition/issues)
 
-![QCloudy_Addition icon](https://raw.githubusercontent.com/gprztb6nw4-dotcom/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
+![QCloudy_Addition icon](https://raw.githubusercontent.com/northwestcloudy/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
 
-QCloudy_Addition (QCA) is an English-first, bilingual, client-only Fabric mod for Hypixel SkyBlock. It organizes maps, HUDs, passive visual helpers, pet information, Attribute Shard tools, and selected quality-of-life controls in one function-first interface.
+QCloudy_Addition (QCA) is a client-only Fabric mod for Hypixel SkyBlock. Use it to plan Shard Fusions, follow your pet through Dungeon transfers, track island weather and arrange your HUD. Press **O** to open settings. English and Simplified Chinese are available.
 
-> **Current stable version:** Release 0.3.9<br>
-> **Minecraft:** 26.1.2 and 26.2<br>
-> **Required:** Java 25, Fabric Loader 0.19.3 or newer, and the matching Fabric API<br>
-> **Optional:** Mod Menu and reviewed builds of supported SkyBlock mods<br>
-> **Notice:** QCA is an independent community project. It is not affiliated with or endorsed by Hypixel, Mojang, Microsoft, SkyHanni, Skyblocker, Firmament, BabyZombieAddons, or Feesh.
+> **This guide covers 0.3.13 for Minecraft 26.2 and 26.3.** Check [GitHub Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) for published builds. Earlier versions have different requirements.
+>
+> **Wolf Slayer Helper** is off by default in new configurations. It uses an invisible boss’s position to identify a visible wolf. This may violate server rules. [Check your settings after upgrading from an Alpha](#slayer).
 
-> **Experimental integration warning:** Unified Settings Editor and Unified HUD Editor are concept tests. They are disabled by default and are not yet stable. Provider updates can invalidate recognised fields or HUD contracts. Back up provider configuration and verify important changes in the provider's own editor.
+QCA is an independent community project. Hypixel, Mojang, Microsoft and the authors of compatible mods do not endorse it.
+
+> **Experimental editors** — Unified Settings Editor and Unified HUD Editor default to off. Back up settings before you enable either editor. After a mod update, check any changes in that mod’s own editor.
 
 ## Contents
 
 - [Installation](#installation)
-- [What changed since Release 2.5.3](#what-changed-since-release-253)
+- [Changes since Release 0.3.9](#changes-since-release-039)
 - [Opening the mod](#opening-the-mod)
 - [Settings, language, and HUD editing](#settings-language-and-hud-editing)
 - [Feature guide](#feature-guide)
+  - [Dungeon parties and terminals](#dungeons) · [Wolf Slayer](#slayer) · [Chat and parties](#chat-and-parties)
 - [Attribute Shard Guide and Planner](#attribute-shard-guide-and-planner)
 - [Unified controls for compatible SkyBlock mods](#unified-controls-for-compatible-skyblock-mods)
 - [Client-only and safety boundary](#client-only-and-safety-boundary)
@@ -32,36 +33,30 @@ QCloudy_Addition (QCA) is an English-first, bilingual, client-only Fabric mod fo
 
 ## Installation
 
-Release 0.3.9 has two Minecraft targets. Install the JAR that exactly matches the game version.
+Use **Java 25** for both builds. The table lists minimum compatible versions for QCA 0.3.13.
 
-| Minecraft | Required Fabric API | Playable file |
-|---|---|---|
-| 26.1.2 | 0.155.2+26.1.2 or newer compatible build | `QCloudy_Addition-0.3.9+26.1.2-Release.jar` |
-| 26.2 | 0.154.2+26.2 or newer compatible build | `QCloudy_Addition-0.3.9+26.2-Release.jar` |
+| Minecraft | Fabric Loader | Fabric API | Playable JAR |
+| --- | --- | --- | --- |
+| 26.2 | 0.19.3 | 0.154.2+26.2 | `QCloudy_Addition-0.3.13+26.2-Release.jar` |
+| 26.3 | 0.20.1 | 0.166.2+26.3 | `QCloudy_Addition-0.3.13+26.3-Release.jar` |
 
-This target requires Fabric Loader 0.19.3 or newer and Java 25.
-
-1. Install the matching Minecraft, Fabric Loader, Fabric API, and Java versions.
-2. Download the playable QCA JAR from the [official QCloudy download page](https://qcloudy.net/download/). The file itself is served from the official GitHub Release asset.
-3. Put the playable JAR in the instance's `mods` folder.
-4. Remove older QCA JARs from that folder so that only one QCA build is loaded.
-5. Start Minecraft and open QCA with `O` or one of its local settings commands.
-
-Do not install the file ending in `-sources.jar` as the playable mod. It contains source code for developers and IDEs.
+1. Install Fabric Loader and Fabric API for the same Minecraft version.
+2. Open [Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) and expand **Assets**. Check that the release lists your game version. If you play on 26.1.2, use an earlier build made for it.
+3. Keep exactly one matching QCA JAR in your instance’s `mods` folder. Remove the previous QCA JAR when upgrading. Keep `-sources.jar` files outside `mods`.
+4. Start Minecraft and press **O**. Your existing key bindings carry over to 26.3.
 
 QCA does not require SkyHanni, Skyblocker, Firmament, BabyZombieAddons, Feesh, or Mod Menu to load. Mod Menu only adds another way to open QCA settings.
 
-## What changed since Release 2.5.3
+## Changes since Release 0.3.9
 
-Release 0.3.9 rolls the post-2.5.3 Alpha and Beta work into the next stable line.
+- **Dungeons** now have newcomer cards, optional per-floor admission rules, a separate F7/M7 terminal switch and pet recovery after reconnecting to the same run.
+- **Wolf Slayer** has a dedicated switch for your visible boss and the possessed wolf in Sven T5. Repeated cocoons trigger fresh ownership checks.
+- **Island Weather** uses scoreboard icons on 11 islands. Shard Lab includes 324 Shards and can use QCloudy market prices.
+- **Party and chat** settings cover channel buttons, invite acceptance, command permissions and whitelists. Combat settings include death-save alerts and separate cooldown displays.
+- **Updates** only recommend a newer stable release with a matching Minecraft build. The 0.3.9 client predates this checker. Download and install upgrades manually.
+- The 0.3.13 builds use Minecraft’s normal block models and omit the experimental End resource pack.
 
-- Added the complete offline 320-Shard Guide and Planner: recipes, reverse uses, acquisition/effect details, multi-step Fusion trees, alternative routes, Materials Only, Ironman/rate planning, Fusion Lines, and a player-observed Hunting Box warehouse.
-- Added Century Cake effect tracking and expiry reminders, Power Orb/Flare despawn alerts, the Ciallo fishing-bite cue, Hunting/Safari helpers, improved pet/Dragon level handling, maps, HUDs, and presentation controls.
-- Added optional, default-off unified settings and HUD integration for recognised live capabilities from SkyHanni, Skyblocker, Firmament, BabyZombieAddons, and Feesh. This remains an unstable concept test and must be used cautiously.
-- Fixed repeated bite sounds, lava-fishing detection, personal Tree Gift creature alerts, Power Orb/Flare duplicate or stale timers, Century Cake Hunting Fortune recognition, empty category/HUD rendering, Fishing grouping, Golden/Jade Dragon level display, Shard UI alignment/focus/icons/colors, and Dwarven X/Z marker continuity.
-- Removed `/aca` and `/ca`, Slot Locking, Storage Overlay, menu middle-click conversion, and unsafe assumptions about unknown provider structures.
-
-See the full [English changelog](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/CHANGELOG.md) for the detailed history.
+See the full [English changelog](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG.md) for the detailed history.
 
 ## Opening the mod
 
@@ -101,7 +96,7 @@ Safari is a collapsible subgroup under Hunting, Garden belongs under Farming, an
 
 - Left-click a card to enable or disable the feature.
 - An enabled card has a blue strip on its left edge.
-- Right-click a card to open all settings belonging to that function.
+- Right-click a card with editable options to open its settings. Cards without options have no secondary page.
 - Secondary pages do not repeat the primary enable switch.
 - Broad numeric values use draggable sliders. Feature sound volume is 0–100% and defaults to 64% unless explicitly documented otherwise.
 - Editable colors use the shared RGB/HSV picker, presets, and a Transparent option for backgrounds.
@@ -135,6 +130,12 @@ Select **Edit HUD** at the bottom-left of the settings screen.
 - **Manual Reconnect** adds one normal Reconnect button to failed-connection and disconnect screens. It reconnects only after a physical click and has no timer or retry loop.
 - **Chat Peek** temporarily expands already-received chat while a configurable key or chord is held. Its mouse wheel can scroll chat or remain assigned to the hotbar.
 
+#### Chat and parties
+
+- Channel buttons preserve your draft and wait for Hypixel to confirm the switch. All, Party, Guild and Co-op are available. Officer has a separate option.
+- **Party Auto Accept** is off by default. Select friends or whitelisted names if you want QCA to accept eligible invitations. Friend and guild membership comes from complete lists the client has received.
+- **Fast Party Commands** can respond to eligible `!` commands in Party Chat. Set separate audiences for `!warp` and other commands, plus a self-trigger switch and a whitelist. Local `//` shortcuts support player-name completion. Review [outgoing commands](#commands-and-outbound-actions) before enabling automation.
+
 ### Maps
 
 - **Dwarven Mines Map** uses the supplied single-layer 12-region overview and a live red arrow. One continuous transform maps the local player's real-time **X/Z only** to the background; Y and scoreboard sub-location names are deliberately ignored. The marker is an approximate visual position, not a survey-grade coordinate. Bridges above The Mist therefore do not select a different floor or region transform.
@@ -146,12 +147,15 @@ Map point names use canonical English names.
 ### Items & Menus
 
 - **Equipped Pet HUD** shows received pet level, rarity-colored name, real pet/skin head, XP progress, remaining XP to maximum, optional skin name, and held pet item. It supports level-200 Dragon curves and Ancient Golden Dragon overflow levels. A max-level pet hides only the redundant remaining-XP line, not its accessory.
-- **Attribute Shard Guide and Planner** provide the offline 320-Shard browser, direct recipes, uses, multi-step planning, warehouse, and Fusion Lines described in the dedicated section below.
+- **Rejoining a Dungeon** restores a confirmed pet when the same account rejoins the same run and the record is less than ten minutes old. This works across restarts. The HUD shows **Pet (reconnect cache)** until fresh data takes over. The Dungeon Hub and a different known profile cannot use that record. You can leave the Pets menu closed.
+- **Pet details** support SPECIAL and VERY_SPECIAL Phoenix rarities. Each Precursor Drone tracks its own Drone Mods.
+- **Century Cake timers** track 20 effects for 48 real hours. Open `/cake` to see the remaining times. Expiring effects share a reminder.
+- **Attribute Shard Guide and Planner** provide the offline 324-Shard browser, direct recipes, uses, multi-step planning, warehouse, and Fusion Lines described in the dedicated section below.
 - **Item timestamps** display locally observed item creation times.
 - **Cursor memory** restores configured cursor positions for supported menus.
 - **AOTE/AOTV sounds** let Instant Transmission and Etherwarp use the original sound or a local preset at a configurable 0–100% volume, default 64%. QCA does not change teleport distance, cooldown, movement, packets, or item use.
 
-Slot Locking, Storage Overlay, and menu middle-click conversion were removed from QCA completely rather than merely hidden from settings.
+The old general menu click conversion, Slot Locking and Storage Overlay are absent. The separate [F7/M7 terminal option](#dungeons) applies only to specific vanilla containers.
 
 ### Combat
 
@@ -159,14 +163,31 @@ Slot Locking, Storage Overlay, and menu middle-click conversion were removed fro
 - **Power Orb & SOS Despawn Alert** uses exact player-owned despawn chat for Radiant, Mana Flux, Overflux, and Plasmaflux Power Orbs. Warning, Alert, and SOS Flare instead use an exact item-use candidate confirmed by the successful placement sound, followed by a local three-minute lifecycle. Failed placement, entity unload, player distance, and buff range never trigger an alert. Power Orb, Flare, center text, sound, and 0–100% volume are separately configurable; sound defaults to 64%.
 - **Crimson Isle Faction Tasks** show incomplete rows from the received `Faction Quests:` Tab block using their original names and progress. Completed tasks are omitted.
 - Recognised provider-backed Crimson Isle and Kuudra functions appear as Combat subgroups when the installed provider still exposes compatible live configuration capabilities.
+- **Death-save alerts** and three separate cooldown HUDs for Spirit Mask, Bonzo’s Mask and Phoenix default to off. Enable only the displays you need.
 
 ### Dungeons
 
-This category contains function-matched settings discovered from compatible live capabilities in installed providers. QCA does not invent a replacement Dungeon implementation when a provider exposes no recognised usable capability, and the category itself is hidden when it has no available feature.
+**Dungeon Player Quick View** is on by default. When Dungeon Finder announces a newcomer, the chat card shows Catacombs and class levels, the selected profile’s Secrets and average, records for the advertised floor, gear and historical peak Magical Power. Hover for details. Manual joins and existing members are exempt.
+
+**Admission rules** are independent for F1–F7 and M1–M7. Entrance only shows the card. Set minimum runs, duplicate class restrictions, fastest time, average Secrets, Magical Power or equipment requirements for each floor. The rules and automatic action switch default to off. Enabling automatic removal requires confirmation.
+
+- QCA checks your own listing, the advertised floor and the joining player. Uncertain class information only blocks the duplicate class check. Missing information alone never causes removal.
+- A separate confirmed failure can trigger one kick only after QCA rechecks your listing, floor, active settings and session. Fresh PartyInfo must confirm that you still lead the party and the newcomer is still a member.
+
+**Dungeons → Terminals → Terminal Middle Click** is a separate switch and starts off. In confirmed F7/M7 vanilla terminals, it replaces one ordinary left click on an occupied puzzle slot with one middle click. Order, Name, Panes, Same Color/Rubix and Melody are supported. Color, right clicks, Shift-clicks, drags and inventory slots stay unchanged. You choose the answer and timing. Custom terminal screens may not be supported.
 
 ### Slayer
 
-This category contains exact function-matched Slayer settings supplied by compatible installed providers. Unsupported or incompatible adapters remain hidden.
+Open **Slayer → Wolf Slayer → Wolf Slayer Helper**. One switch controls the cyan highlight for your own visible boss and the possessed wolf. There is no separate Wolf Slayer HUD.
+
+- **P1** previews a likely wolf with an outline. A confirmed host gets a cyan tint.
+- **P2** checks the landing independently and handles position and health updates arriving in different orders. A hidden boss is never drawn. Obstruction pauses the highlight.
+- **The Primordial** can revive a boss repeatedly. After a cocoon message for a recently confirmed boss, QCA clears the previous target and waits up to 15 seconds for a new visible boss of the same tier with a matching owner tag.
+- **Upgrading from Alpha** with either highlight active enables the entire helper. A disabled master switch or a HUD-only setup leaves it off.
+
+> **Server rules** — This default-off feature uses the invisible boss’s position. It may violate server rules. Gyrokinetic Wand can also cause incorrect predictions by grouping wolves together. Leave the helper off to avoid this risk.
+
+If a target disappears, run `/qcawolf status` before switching worlds. Note the current phase, whether the boss just revived and whether you could see the target.
 
 ### Mining
 
@@ -189,6 +210,7 @@ Garden and Farming functions exposed through recognised live provider capabiliti
 - **Miria and Agatha Contest information** can show the next bracket, remaining score, and estimated Safari Ticket without duplicating the scoreboard timer.
 - **Benefactor state** is assembled from bounded received Tab, scoreboard, chat, and physically opened menu content.
 - **Tree Gift alerts** require the local player's ownership-proven reward block. Configured rare loot and exact creature lines can create a center title and local sound; an unrelated nearby player's public line cannot arm an alert by itself.
+- **Mango Dye** has a separate Tree Gift alert switch.
 
 ### Fishing
 
@@ -216,6 +238,7 @@ Garden and Farming functions exposed through recognised live provider capabiliti
 - **Wumpa HUD** accepts personal and teammate Loot Share captures for the eight Icy prerequisites, then replaces the checklist with `Wumpa: Spawned`. Its red movement/collision projection is optional and defaults off.
 - **Snoozle wall overlay** colors only nearby exposed matching wall faces. Its color is configurable.
 - **Safari Belt tooltip** shows all four observed milestone levels and received attribute bonuses and saves confirmed progress per local account/profile.
+- **Safari Eagle** shows unlock, presence and quality only when QCA has observed the relevant shop or Safari Widget information.
 
 ### Rift
 
@@ -223,7 +246,7 @@ This category is reserved for recognised compatible provider capabilities. QCA h
 
 ### Events
 
-This category is reserved for recognised compatible provider event capabilities. One function still appears only once even when several providers offer it.
+- **Events → Island Weather → Island Weather HUD** uses the current island and its scoreboard symbol. A brief flicker is tolerated. After 15 seconds without a valid update, or on changing islands, the old reading clears. An icon alone supplies no countdown.
 
 ## Attribute Shard Guide and Planner
 
@@ -231,7 +254,7 @@ The Shard system is read-only and completely informational. QCA never clicks a F
 
 ### Guide
 
-The bundled catalog contains exactly 320 current Bazaar-listed Attribute Shards and Shard-specific offline icons.
+The offline catalog contains 324 Attribute Shards with individual icons, including Chocobun, Folf, Flora and Packrat.
 
 - Search by canonical English name, Shard ID, effect, rarity, category, family, Skill, mob type, or acquisition text.
 - **Details** shows the effect, semantic classifications, every bundled natural acquisition method, and whether the Shard is Fusion-only.
@@ -241,7 +264,7 @@ The bundled catalog contains exactly 320 current Bazaar-listed Attribute Shards 
 - Clickable Shard names darken and underline on hover. Rarity and semantic information use corresponding SkyBlock/Minecraft colors.
 - A matching native ItemStack already received by the client takes presentation priority; otherwise the bundled per-ID icon is used.
 
-The running mod never contacts the Wiki, Hypixel API, Bazaar API, SkyShards, or an icon service. The versioned data is generated and reviewed before release and bundled in the JAR.
+Guide data and icons ship inside the JAR. Browsing the Guide works offline.
 
 ### Planner pages
 
@@ -254,13 +277,13 @@ The running mod never contacts the Wiki, Hypixel API, Bazaar API, SkyShards, or 
 
 Planner options include Fastest or Cheapest objectives, Normal or Ironman rules, alternative recipes, and **Materials Only** summaries. Ironman never uses Bazaar. Kraken calculations can include Kuudra tier, completion time, coins/hour opportunity cost, key cost, and downtime.
 
-QCA contains no Bazaar downloader. Price-based routes are available only when a compatible installed Skyblocker exposes its already-cached prices through the reviewed public method. Without that provider, Cheapest is clearly unavailable while the offline Guide, Ironman planning, rates, Fusion Lines, and warehouse remain usable.
+For Bazaar routes the Planner can request a market snapshot from `api.qcloudy.net`. Acquisition uses instant-buy prices and liquidation uses instant-sell prices. Missing prices stay unknown. The offline Guide, Ironman mode, rates, Fusion Lines and warehouse work without that service.
 
 The warehouse reads only visible Shard IDs and exact `Owned: N Shards` lore on the Hunting Box page currently open. It does not open `/hb`, change pages, inspect hidden inventory, or automate a plan.
 
 ## Unified controls for compatible SkyBlock mods
 
-Release 0.3.9 includes optional capability-detected adapters for installed builds of:
+QCA can recognise supported settings and HUDs from these installed mods.
 
 - SkyHanni
 - Skyblocker
@@ -288,15 +311,16 @@ Under **General → Supported Mods**, **Compatibility Gaps** is a read-only info
 
 ## Client-only and safety boundary
 
-QCA is declared as a client-only Fabric mod. Its normal features consume information the client has already received or can already see: local position, loaded entities/blocks, scoreboard, Tab, chat, visible menus, item lore, and local input.
+QCA runs on the client. It uses received chat, scoreboard and Tab data, loaded entities, visible menus and local input. It does not automate movement, combat or fishing. Review the optional actions below before enabling them.
 
-QCA contains no Hypixel Mod API subscription, Hypixel public API client, HTTP client, WebSocket, telemetry, remote updater, macro, automatic movement, automatic click, automatic capture, automatic item use, hidden-inventory read, or chunk request.
-
-Using another local mod's already-cached value does not create a hard dependency or an extra QCA network request. The optional Skyblocker price bridge fails closed when the reviewed method is unavailable.
+- **Hypixel Mod API** is bundled. Hello and Location establish session context. Admission checks can request fresh PartyInfo. QCA contains no Hypixel application key.
+- **Dungeon Player Quick View** sends the joining player’s Minecraft name and optional floor to `api.qcloudy.net`. The Shard Planner uses this service for market snapshots. QCA does not send your Minecraft credentials, chat history or mod list to this service.
+- **Update notices** in Beta and Release check `www.qcloudy.net` at most once per launch after joining a world. Only a newer stable Release for your game version triggers a local message. Alpha skips the check. QCA never installs or downloads a JAR automatically.
+- HTTPS services can observe your IP address and QCA User-Agent. Read the [privacy notes](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/PRIVACY.md) for request and retention details.
 
 Passive rendering is not the same as official approval. Entity outlines, beacons, wall overlays, and movement projections can make received information easier to see and may carry greater policy risk. Every Minecraft modification is used at the player's own risk. Review the current [Hypixel Allowed Modifications guide](https://support.hypixel.net/hc/en-us/articles/6472550754962-Hypixel-Allowed-Modifications) and [Hypixel SkyBlock Rules](https://support.hypixel.net/hc/en-us/articles/4508088842898-Hypixel-SkyBlock-Rules).
 
-See the full [client data-flow and compliance inventory](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/docs/COMPLIANCE.md).
+See the full [client data-flow and compliance inventory](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE.md).
 
 ## Commands and outbound actions
 
@@ -304,29 +328,36 @@ See the full [client data-flow and compliance inventory](https://github.com/gprz
 |---|---|---|
 | `/qca`, `/qc` | Opens local QCA settings | None |
 | `/qshard [English query]` | Opens the local offline Shard Guide | None |
+| `/cake`, `/centurycakeeffect` | Show local Century Cake timers | None |
+| `/qcawolf status` | Show Wolf Slayer diagnostics | None |
+| Click the Cake renewal link | Visit the named island | `visit northwestcloudy` |
 | `/th` | User-triggered Torrhus shortcut | `warp torrhus` |
 | `/helia` | User-triggered Helia shortcut | `chapter torrhus` |
 | Click **Reconnect** | Starts one normal connection to the remembered in-memory server target | Normal Minecraft connection |
 
-`/th` is equivalent to manually entering `/warp torrhus`; `/helia` is equivalent to manually entering `/chapter torrhus`. Neither is triggered automatically. QCA has no `sendChat` call, automatic command, automatic reconnect loop, or generated chat message.
+Optional party and chat tools can accept invitations, respond to authorised requests, change channels and send commands to the Minecraft server. Coordinate commands can share your position in chat. Local `//` aliases run when you type them. Review allowed senders and whitelists before enabling automatic responses.
+
+A manual kick requires a click on the Profile card. The separate admission system can send one `party kick` for a confirmed failure after the checks in [Dungeons](#dungeons). The terminal option sends a replacement container action for a physical click.
 
 ## Saved data
 
-QCA stores ordinary local JSON only:
+Local data includes the following files in your instance’s `config` folder.
 
 - `config/qcloudy_addition.json` — language, feature settings, HUD appearance/position/scale, remembered pet details, received profile-scoped Hunting values, Fairy Soul state, and Shard Planner settings/rates/graph positions.
 - `config/qcloudy_addition_shard_warehouse.json` — per-local-profile Shard counts from Hunting Box pages the player actually opened, plus observation time.
+- `qcloudy-pet-rejoin.json` stores one recent record for the same account and Dungeon instance, including the last confirmed pet and timestamp. Records ten minutes old or older are ignored.
+- `qcloudy_addition_century_cakes.json` stores confirmed Cake timers.
+- `qcloudy_addition_friends.json` and `qcloudy_addition_guild.json` store local roster data for sender checks.
 
 The old `autumecloudyaddition.json` is read once for migration. Writes use a temporary file and atomic replacement when supported.
 
-QCA does not store passwords, access tokens, Hypixel API keys, chat history, remote account data, or reconnect addresses on disk.
+Remote Dungeon Profile cards stay in memory. QCA does not save session credentials or chat history.
 
 ## Compatibility and troubleshooting
 
 ### The game does not start
 
-- Confirm that the playable JAR exactly matches Minecraft 26.1.2 or 26.2.
-- Confirm Java 25, Fabric Loader 0.19.3+, and the matching Fabric API.
+- Check the Minecraft version, Java 25 and both dependency versions in the [installation table](#installation).
 - Remove duplicate/older QCA JARs.
 - Do not put the `-sources.jar` in the mods folder as the playable file.
 
@@ -340,11 +371,11 @@ The Dwarven map is an approximate single-layer X/Z overview. It intentionally ig
 
 ### Cheapest Shard planning is unavailable
 
-QCA does not fetch Bazaar prices. Use the offline/Ironman/rate modes, or install a compatible Skyblocker build that still exposes its existing client price cache through the recognised public method. A provider update can make the bridge unavailable; other Shard tools continue to work.
+A missing or stale Bazaar quote can make a price route unavailable. Try again later or use offline rates and Ironman mode. Skyblocker is optional.
 
 ### A third-party provider does not appear
 
-QCA no longer rejects a provider only because its version number changed. Reopen QCA settings so it can probe the provider's live configuration and native save/update capabilities again. Existing recognised fields remain editable when their contracts still match; unknown new fields are omitted. If the provider changed or removed its root configuration/save contract, only that adapter stays hidden until QCA learns the new structure.
+Under **General → Supported Mods**, enable the appropriate editor and confirm **Refresh**. Check **Compatibility Gaps** for unsupported settings. Opening QCA alone does not rescan providers.
 
 ### A native icon looks different from the bundled Shard icon
 
@@ -352,7 +383,7 @@ When QCA has already received a matching real ItemStack, it lets Minecraft rende
 
 ## Reporting a bug
 
-Open a [GitHub Issue](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/issues) and include:
+Open a [GitHub Issue](https://github.com/northwestcloudy/QCloudy-Addition/issues) and include:
 
 - QCA version and exact filename
 - Minecraft, Fabric Loader, Fabric API, and Java versions
@@ -368,16 +399,16 @@ Do not include access tokens, session identifiers, private chat, or other secret
 
 ## Validation, license, and credits
 
-Release 0.3.9 is built for Minecraft 26.1.2 and 26.2 with Java 25. The maintained validation report records the exact automated-test, archive, language, and compatibility-contract checks for both builds.
+Both 0.3.13 builds passed 684 automated tests and 27 isolated client scenarios each, including ten consecutive simulated cocoon revivals. Live Hypixel gameplay and full modpack compatibility remain unverified.
 
-Automated tests and archive checks do not replace an authenticated Hypixel regression, every GUI Scale, every resource pack, or every future modpack combination. See the current [validation report](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/docs/VALIDATION.md) for the exact tested boundary.
+Automated tests and archive checks do not replace an authenticated Hypixel regression, every GUI Scale, every resource pack, or every future modpack combination. See the current [validation report](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/VALIDATION.md) for the exact tested boundary.
 
 Project documentation:
 
-- [Changelog](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/CHANGELOG.md)
-- [Feature specification](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/docs/FEATURES.md)
-- [Implementation and data flow](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/docs/IMPLEMENTATION.md)
-- [Compliance inventory](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/docs/COMPLIANCE.md)
-- [Third-party notices](https://github.com/gprztb6nw4-dotcom/QCloudy-Addition/blob/main/THIRD_PARTY_NOTICES.md)
+- [Changelog](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG.md)
+- [Feature specification](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/FEATURES.md)
+- [Implementation and data flow](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/IMPLEMENTATION.md)
+- [Compliance inventory](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE.md)
+- [Third-party notices](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/THIRD_PARTY_NOTICES.md)
 
 QCloudy_Addition source code is licensed under the **GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)**. Reviewed offline facts/assets and their licenses are documented in `THIRD_PARTY_NOTICES.md`, including the Hypixel SkyBlock Wiki and MIT-licensed SkyShards icon data. The running mod does not contact those sources.
