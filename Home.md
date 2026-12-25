@@ -1,6 +1,6 @@
 # Skytility Wiki
 
-[简体中文](https://github.com/northwestcloudy/Skytility/wiki/Home-zh-CN) · [Releases](https://github.com/northwestcloudy/Skytilityreleases) · [Report an issue](https://github.com/northwestcloudy/Skytility/issues)
+[简体中文](https://github.com/northwestcloudy/Skytility/wiki/Home-zh-CN) · [Releases](https://github.com/northwestcloudy/Skytility/releases) · [Report an issue](https://github.com/northwestcloudy/Skytility/issues)
 
 ![QCloudy_Addition icon](https://raw.githubusercontent.com/northwestcloudy/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
 
