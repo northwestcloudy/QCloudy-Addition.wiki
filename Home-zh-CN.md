@@ -1,4 +1,4 @@
-# QCloudy_Addition Wiki（简体中文）
+# Skytility Wiki（简体中文）
 
 [English](https://github.com/northwestcloudy/QCloudy-Addition/wiki/Home) · [下载已发布版本](https://github.com/northwestcloudy/QCloudy-Addition/releases) · [反馈问题](https://github.com/northwestcloudy/QCloudy-Addition/issues)
 
