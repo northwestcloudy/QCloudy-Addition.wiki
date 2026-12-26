@@ -1,22 +1,25 @@
 # Skytility Wiki
 
-[简体中文](https://github.com/northwestcloudy/Skytility/wiki/Home-zh-CN) · [Releases](https://github.com/northwestcloudy/Skytility/releases) · [Report an issue](https://github.com/northwestcloudy/Skytility/issues)
+[简体中文](https://github.com/northwestcloudy/Skytility/wiki/Home-zh-CN) · [Modrinth](https://modrinth.com/mod/skytility) · [Releases](https://github.com/northwestcloudy/Skytility/releases) · [Report an issue](https://github.com/northwestcloudy/Skytility/issues)
 
-![QCloudy_Addition icon](https://raw.githubusercontent.com/northwestcloudy/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
+![Skytility icon](https://raw.githubusercontent.com/northwestcloudy/Skytility/main/src/main/resources/assets/qcloudy_addition/icon.png)
 
-QCloudy_Addition (QCA) is a client-only Fabric mod for Hypixel SkyBlock. Use it to plan Shard Fusions, follow your pet through Dungeon transfers, track island weather and arrange your HUD. Press **O** to open settings. English and Simplified Chinese are available.
+Skytility (formerly QCloudy Addition, or QCA) is a client-only Fabric mod for Hypixel SkyBlock. Use it to plan Shard Fusions, follow your pet through Dungeon transfers, track island weather and arrange your HUD. Press **O** to open settings. English and Simplified Chinese are available.
 
-> **This guide covers 0.3.13 for Minecraft 26.2 and 26.3.** Check [GitHub Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) for published builds. Earlier versions have different requirements.
+> **Renaming and settings**  The stable 0.3.13 JARs still use the QCloudy Addition name. Skytility uses the same Fabric ID and reads your existing `config/qcloudy_addition.json`. Keep your configuration in place and replace the previous JAR when upgrading. Do not install both.
+>
+> **This guide covers 0.3.13 for Minecraft 26.2 and 26.3.** Check [GitHub Releases](https://github.com/northwestcloudy/Skytility/releases) for published builds. Earlier versions have different requirements.
 >
 > **Wolf Slayer Helper** is off by default in new configurations. It uses an invisible boss’s position to identify a visible wolf. This may violate server rules. [Check your settings after upgrading from an Alpha](#slayer).
 
-QCA is an independent community project. Hypixel, Mojang, Microsoft and the authors of compatible mods do not endorse it.
+Skytility is an independent community project. Hypixel, Mojang, Microsoft and the authors of compatible mods do not endorse it.
 
 > **Experimental editors** — Unified Settings Editor and Unified HUD Editor default to off. Back up settings before you enable either editor. After a mod update, check any changes in that mod’s own editor.
 
 ## Contents
 
 - [Installation](#installation)
+- [Development builds](#development-builds)
 - [Changes since Release 0.3.9](#changes-since-release-039)
 - [Opening the mod](#opening-the-mod)
 - [Settings, language, and HUD editing](#settings-language-and-hud-editing)
@@ -33,7 +36,7 @@ QCA is an independent community project. Hypixel, Mojang, Microsoft and the auth
 
 ## Installation
 
-Use **Java 25** for both builds. The table lists minimum compatible versions for QCA 0.3.13.
+Use **Java 25** for both builds. The table lists minimum compatible versions for QCloudy Addition 0.3.13.
 
 | Minecraft | Fabric Loader | Fabric API | Playable JAR |
 | --- | --- | --- | --- |
@@ -41,32 +44,45 @@ Use **Java 25** for both builds. The table lists minimum compatible versions for
 | 26.3 | 0.20.1 | 0.166.2+26.3 | `QCloudy_Addition-0.3.13+26.3-Release.jar` |
 
 1. Install Fabric Loader and Fabric API for the same Minecraft version.
-2. Open [Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) and expand **Assets**. Check that the release lists your game version. If you play on 26.1.2, use an earlier build made for it.
-3. Keep exactly one matching QCA JAR in your instance’s `mods` folder. Remove the previous QCA JAR when upgrading. Keep `-sources.jar` files outside `mods`.
+2. Open [Releases](https://github.com/northwestcloudy/Skytility/releases) and expand **Assets**. Check that the release lists your game version. If you play on 26.1.2, use an earlier build made for it.
+3. Keep one playable JAR for your Minecraft version in the instance’s `mods` folder. Remove the previous JAR when upgrading. Keep `-sources.jar` files outside `mods`.
 4. Start Minecraft and press **O**. Your existing key bindings carry over to 26.3.
 
-QCA does not require SkyHanni, Skyblocker, Firmament, BabyZombieAddons, Feesh, or Mod Menu to load. Mod Menu only adds another way to open QCA settings.
+Skytility does not require SkyHanni, Skyblocker, Firmament, BabyZombieAddons, Feesh, or Mod Menu to load. Mod Menu only adds another way to open Skytility settings.
+
+## Development builds
+
+**Skytility `0.3.14-alpha21+26.3` · Minecraft 26.3**. These features are available to Alpha testers. The 0.3.13 downloads above predate them.
+
+- **Appearance** → Adjust third-person proportions and first-person hand positions separately. Your own third-person name tag follows the model height.
+- **Name tags** → Hide ordinary mob tags while keeping bosses, minibosses and recognized quest targets. The separate Wolf Slayer filter keeps the boss name and health while hiding summon and owner labels.
+- **Fairy Souls** → The existing waypoint switch also covers the Hub, Golemforge and Deep Caverns.
+- **Resource packs** → Enable a compatible `.qca.zip` or `.qca` pack under Options → Resource Packs to simplify SkyBlock chest menus while keeping buttons, input slots and your inventory.
+- **Shortcuts** → `/cave` and `/warp cave` send `/warp restless_cave`. The optional middle-click shortcut sends `/ld` when no screen is open.
+- **[F7/M7 terminals](#dungeons)** → With Terminal Middle Click enabled, Name accepts either mouse button. Match keeps separate forward and reverse controls.
+
+[Development feature guide](https://github.com/northwestcloudy/Skytility/blob/main/docs/FEATURES.md) · [Build history](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG.md)
 
 ## Changes since Release 0.3.9
 
 - **Dungeons** now have newcomer cards, optional per-floor admission rules, a separate F7/M7 terminal switch and pet recovery after reconnecting to the same run.
 - **Wolf Slayer** has a dedicated switch for your visible boss and the possessed wolf in Sven T5. Repeated cocoons trigger fresh ownership checks.
-- **Island Weather** uses scoreboard icons on 11 islands. Shard Lab includes 324 Shards and can use QCloudy market prices.
+- **Island Weather** uses scoreboard icons on 11 islands. Shard Lab includes 324 Shards and can fetch Bazaar prices from `api.qcloudy.net`.
 - **Party and chat** settings cover channel buttons, invite acceptance, command permissions and whitelists. Combat settings include death-save alerts and separate cooldown displays.
 - **Updates** only recommend a newer stable release with a matching Minecraft build. The 0.3.9 client predates this checker. Download and install upgrades manually.
 - The 0.3.13 builds use Minecraft’s normal block models and omit the experimental End resource pack.
 
-See the full [English changelog](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG.md) for the detailed history.
+See the full [English changelog](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG.md) for the detailed history.
 
 ## Opening the mod
 
 You can open the settings in any of these ways:
 
-- Press `O` by default. Rebind it under **Controls → Key Binds → QCloudy_Addition**.
+- Press `O` by default. Rebind it under **Controls → Key Binds → QCloudy Addition** in 0.3.13. The development build lists **Skytility**.
 - Type `/qca` or `/qc`.
-- Use the QCA entry in Mod Menu when Mod Menu is installed.
+- In Mod Menu, select **QCloudy_Addition** in 0.3.13 or **Skytility** in the development build.
 
-Both slash aliases are local client commands. Each alias is registered only when another client command has not already claimed that name. They open a local screen and are not sent to Hypixel.
+Development builds starting with `0.3.14-alpha20+26.3` also support `/skytility`. All settings commands are local. Each alias is registered only when another client command has not already claimed that name. They open a local screen and are not sent to Hypixel.
 
 Use `/qshard [English query]` to open the offline Attribute Shard Guide with an optional prefilled search.
 
@@ -104,9 +120,9 @@ Safari is a collapsible subgroup under Hunting, Garden belongs under Farming, an
 
 ### Language
 
-English is the default. Simplified Chinese can be selected inside QCA settings.
+English is the default. Simplified Chinese can be selected inside Skytility settings.
 
-QCA translates its own interface text. Hypixel-provided item names, task names, location names, pets, skins, accessories, and player-renamed HOTM presets remain exactly as received from the client. This avoids incorrect translations and keeps searches compatible with in-game names.
+Skytility translates its own interface text. Hypixel-provided item names, task names, location names, pets, skins, accessories, and player-renamed HOTM presets remain exactly as received from the client. This avoids incorrect translations and keeps searches compatible with in-game names.
 
 ### Edit HUD
 
@@ -125,15 +141,15 @@ Select **Edit HUD** at the bottom-left of the settings screen.
 
 ### General
 
-- **Interface animations** control QCA's local menu transitions.
-- **Alert master mute** suppresses QCA warning sounds without forcing every visual warning off.
+- **Interface animations** control Skytility's local menu transitions.
+- **Alert master mute** suppresses Skytility warning sounds without forcing every visual warning off.
 - **Manual Reconnect** adds one normal Reconnect button to failed-connection and disconnect screens. It reconnects only after a physical click and has no timer or retry loop.
 - **Chat Peek** temporarily expands already-received chat while a configurable key or chord is held. Its mouse wheel can scroll chat or remain assigned to the hotbar.
 
 #### Chat and parties
 
 - Channel buttons preserve your draft and wait for Hypixel to confirm the switch. All, Party, Guild and Co-op are available. Officer has a separate option.
-- **Party Auto Accept** is off by default. Select friends or whitelisted names if you want QCA to accept eligible invitations. Friend and guild membership comes from complete lists the client has received.
+- **Party Auto Accept** is off by default. Select friends or whitelisted names if you want Skytility to accept eligible invitations. Friend and guild membership comes from complete lists the client has received.
 - **Fast Party Commands** can respond to eligible `!` commands in Party Chat. Set separate audiences for `!warp` and other commands, plus a self-trigger switch and a whitelist. Local `//` shortcuts support player-name completion. Review [outgoing commands](#commands-and-outbound-actions) before enabling automation.
 
 ### Maps
@@ -153,7 +169,7 @@ Map point names use canonical English names.
 - **Attribute Shard Guide and Planner** provide the offline 324-Shard browser, direct recipes, uses, multi-step planning, warehouse, and Fusion Lines described in the dedicated section below.
 - **Item timestamps** display locally observed item creation times.
 - **Cursor memory** restores configured cursor positions for supported menus.
-- **AOTE/AOTV sounds** let Instant Transmission and Etherwarp use the original sound or a local preset at a configurable 0–100% volume, default 64%. QCA does not change teleport distance, cooldown, movement, packets, or item use.
+- **AOTE/AOTV sounds** let Instant Transmission and Etherwarp use the original sound or a local preset at a configurable 0–100% volume, default 64%. Skytility does not change teleport distance, cooldown, movement, packets, or item use.
 
 The old general menu click conversion, Slot Locking and Storage Overlay are absent. The separate [F7/M7 terminal option](#dungeons) applies only to specific vanilla containers.
 
@@ -171,10 +187,12 @@ The old general menu click conversion, Slot Locking and Storage Overlay are abse
 
 **Admission rules** are independent for F1–F7 and M1–M7. Entrance only shows the card. Set minimum runs, duplicate class restrictions, fastest time, average Secrets, Magical Power or equipment requirements for each floor. The rules and automatic action switch default to off. Enabling automatic removal requires confirmation.
 
-- QCA checks your own listing, the advertised floor and the joining player. Uncertain class information only blocks the duplicate class check. Missing information alone never causes removal.
-- A separate confirmed failure can trigger one kick only after QCA rechecks your listing, floor, active settings and session. Fresh PartyInfo must confirm that you still lead the party and the newcomer is still a member.
+- Skytility checks your own listing, the advertised floor and the joining player. Uncertain class information only blocks the duplicate class check. Missing information alone never causes removal.
+- A separate confirmed failure can trigger one kick only after Skytility rechecks your listing, floor, active settings and session. Fresh PartyInfo must confirm that you still lead the party and the newcomer is still a member.
 
-**Dungeons → Terminals → Terminal Middle Click** is a separate switch and starts off. In confirmed F7/M7 vanilla terminals, it replaces one ordinary left click on an occupied puzzle slot with one middle click. Order, Name, Panes, Same Color/Rubix and Melody are supported. Color, right clicks, Shift-clicks, drags and inventory slots stay unchanged. You choose the answer and timing. Custom terminal screens may not be supported.
+**Dungeons → Terminals → Terminal Middle Click** is a separate switch and starts off. In Release 0.3.13, it checks for a vanilla F7/M7 terminal and replaces one ordinary left click on an occupied puzzle slot with one middle click. Order, Name, Panes, Same Color/Rubix and Melody are supported. Color, right clicks, Shift-clicks, drags and inventory slots stay unchanged. You choose the answer and timing. Custom terminal screens may not be supported.
+
+> **Development builds** · Since 0.3.14 Alpha 19, Match (Same Color / Rubix) keeps left and right clicks for cycling forward and backward. From Alpha 21, both five- and six-row Name terminals (`What starts with`) convert either ordinary mouse button to one middle click. Right clicks in all other terminals stay unchanged.
 
 ### Slayer
 
@@ -182,7 +200,7 @@ Open **Slayer → Wolf Slayer → Wolf Slayer Helper**. One switch controls the 
 
 - **P1** previews a likely wolf with an outline. A confirmed host gets a cyan tint.
 - **P2** checks the landing independently and handles position and health updates arriving in different orders. A hidden boss is never drawn. Obstruction pauses the highlight.
-- **The Primordial** can revive a boss repeatedly. After a cocoon message for a recently confirmed boss, QCA clears the previous target and waits up to 15 seconds for a new visible boss of the same tier with a matching owner tag.
+- **The Primordial** can revive a boss repeatedly. After a cocoon message for a recently confirmed boss, Skytility clears the previous target and waits up to 15 seconds for a new visible boss of the same tier with a matching owner tag.
 - **Upgrading from Alpha** with either highlight active enables the entire helper. A disabled master switch or a HUD-only setup leaves it off.
 
 > **Server rules** — This default-off feature uses the invisible boss’s position. It may violate server rules. Gyrokinetic Wand can also cause incorrect predictions by grouping wolves together. Leave the helper off to avoid this risk.
@@ -200,7 +218,7 @@ If a target disappears, run `/qcawolf status` before switching worlds. Note the 
 
 ### Farming
 
-Garden and Farming functions exposed through recognised live provider capabilities appear here. QCA merges only truly equivalent functions; a price tooltip, profit tracker, and task tracker are not treated as the same feature simply because all relate to Farming.
+Garden and Farming functions exposed through recognised live provider capabilities appear here. Skytility merges only truly equivalent functions; a price tooltip, profit tracker, and task tracker are not treated as the same feature simply because all relate to Farming.
 
 ### Foraging
 
@@ -219,7 +237,7 @@ Garden and Farming functions exposed through recognised live provider capabiliti
 - It associates an exact nearby received `!!!` marker with the local player's water hook or bounded Hypixel lava-hook presentation.
 - It plays the bundled Ciallo sound once per hook at a configurable 0–100% volume, default 64%.
 - Reeling an active hook does not replay or re-arm the cue.
-- QCA never casts or reels automatically.
+- Skytility never casts or reels automatically.
 
 ### Hunting
 
@@ -238,11 +256,11 @@ Garden and Farming functions exposed through recognised live provider capabiliti
 - **Wumpa HUD** accepts personal and teammate Loot Share captures for the eight Icy prerequisites, then replaces the checklist with `Wumpa: Spawned`. Its red movement/collision projection is optional and defaults off.
 - **Snoozle wall overlay** colors only nearby exposed matching wall faces. Its color is configurable.
 - **Safari Belt tooltip** shows all four observed milestone levels and received attribute bonuses and saves confirmed progress per local account/profile.
-- **Safari Eagle** shows unlock, presence and quality only when QCA has observed the relevant shop or Safari Widget information.
+- **Safari Eagle** shows unlock, presence and quality only when Skytility has observed the relevant shop or Safari Widget information.
 
 ### Rift
 
-This category is reserved for recognised compatible provider capabilities. QCA hides the group when no usable implementation is discovered.
+This category is reserved for recognised compatible provider capabilities. Skytility hides the group when no usable implementation is discovered.
 
 ### Events
 
@@ -250,7 +268,7 @@ This category is reserved for recognised compatible provider capabilities. QCA h
 
 ## Attribute Shard Guide and Planner
 
-The Shard system is read-only and completely informational. QCA never clicks a Fusion menu, selects an output, moves an item, sends `/hb`, or performs a Fusion.
+The Shard system is read-only and completely informational. Skytility never clicks a Fusion menu, selects an output, moves an item, sends `/hb`, or performs a Fusion.
 
 ### Guide
 
@@ -283,7 +301,7 @@ The warehouse reads only visible Shard IDs and exact `Owned: N Shards` lore on t
 
 ## Unified controls for compatible SkyBlock mods
 
-QCA can recognise supported settings and HUDs from these installed mods.
+Skytility can recognise supported settings and HUDs from these installed mods.
 
 - SkyHanni
 - Skyblocker
@@ -291,42 +309,42 @@ QCA can recognise supported settings and HUDs from these installed mods.
 - BabyZombieAddons
 - Feesh
 
-These mods are optional and are not QCA build or runtime dependencies.
+These mods are optional and are not Skytility build or runtime dependencies.
 
 > **Use cautiously:** both unified editors are experimental concept tests, not stable compatibility promises. They are disabled by default. Always keep a backup and use the provider's native editor to verify any important setting or HUD change.
 
 Feesh support pairs its live public delegated-property getters/setters and saves through Feesh's own path. Its enabled, condition-valid, non-empty Overlays can enter Edit HUD with correct LEFT/CENTER/RIGHT anchor conversion, scale/alignment editing, and Feesh-native persistence. Ambiguous settings or changed HUD contracts are omitted and shown only in Compatibility Gaps.
 
-Two independent master switches are located under **General**. **Unified Settings Editor** controls provider-setting discovery and editing; **Unified HUD Editor** controls provider HUD discovery and position editing. Both are disabled by default. Every provider scan requires a second confirmation. First enable without a valid session snapshot and every Refresh open a scope-specific dialog; cancelling the first dialog leaves the master off, cancelling Refresh preserves the latest validated snapshot, and an enabled master restored after restart does not scan silently. Confirmed jobs open the visual progress page. The settings page shows only settings totals and the HUD page only HUD totals. Uninstalled providers are not listed. Turning both off cancels pending work and unloads the session snapshot without disabling QCA's own settings or HUDs.
+Two independent master switches are located under **General**. **Unified Settings Editor** controls provider-setting discovery and editing; **Unified HUD Editor** controls provider HUD discovery and position editing. Both are disabled by default. Every provider scan requires a second confirmation. First enable without a valid session snapshot and every Refresh open a scope-specific dialog; cancelling the first dialog leaves the master off, cancelling Refresh preserves the latest validated snapshot, and an enabled master restored after restart does not scan silently. Confirmed jobs open the visual progress page. The settings page shows only settings totals and the HUD page only HUD totals. Uninstalled providers are not listed. Turning both off cancels pending work and unloads the session snapshot without disabling Skytility's own settings or HUDs.
 
-When several supported mods implement the same exact function, QCA displays one feature card. The secondary page begins with a provider selector. Selecting SkyHanni, for example, makes the card control SkyHanni's matching implementation and disables only exact equivalents in the other providers when the card is enabled. The same page then exposes the safely editable settings belonging to that selected implementation.
+When several supported mods implement the same exact function, Skytility displays one feature card. The secondary page begins with a provider selector. Selecting SkyHanni, for example, makes the card control SkyHanni's matching implementation and disables only exact equivalents in the other providers when the card is enabled. The same page then exposes the safely editable settings belonging to that selected implementation.
 
-QCA writes to the provider's live local configuration object and asks that mod to save through its own path. It does not edit an unloaded mod's raw configuration file. Recognised Boolean, enum, bounded numeric, HUD position, and HUD scale values can appear in QCA; unsupported compound color/keybind objects remain in the provider's native editor.
+Skytility writes to the provider's live local configuration object and asks that mod to save through its own path. It does not edit an unloaded mod's raw configuration file. Recognised Boolean, enum, bounded numeric, HUD position, and HUD scale values can appear in Skytility; unsupported compound color/keybind objects remain in the provider's native editor.
 
 When the HUD master switch is enabled, provider-owned HUDs can also appear in **Edit HUD** with the provider name shown. Changes are written on mouse release.
 
-Provider version strings are not used as a whitelist. Only an explicitly confirmed initial scan or Refresh probes the installed provider's recognised configuration and save capabilities; opening an editor by itself does not scan. Compatible existing functions therefore remain editable after ordinary provider updates; new or changed structures that QCA cannot safely understand are omitted. An absent provider or a missing required root/save contract fails closed without affecting QCA's own features.
+Provider version strings are not used as a whitelist. Only an explicitly confirmed initial scan or Refresh probes the installed provider's recognised configuration and save capabilities; opening an editor by itself does not scan. Compatible existing functions therefore remain editable after ordinary provider updates; new or changed structures that Skytility cannot safely understand are omitted. An absent provider or a missing required root/save contract fails closed without affecting Skytility's own features.
 
-Under **General → Supported Mods**, **Compatibility Gaps** is a read-only information card rather than a function. It has no toggle or enabled strip, and either mouse button opens it. The report reads the latest completed snapshot, groups installed providers, and lists only confidently recognised functions that QCA cannot manage through Settings, HUD Editor, classification, or a combination of these. Fully supported functions are hidden. The report does not change provider values, and completely unknown future structures are not assigned guessed names.
+Under **General → Supported Mods**, **Compatibility Gaps** is a read-only information card rather than a function. It has no toggle or enabled strip, and either mouse button opens it. The report reads the latest completed snapshot, groups installed providers, and lists only confidently recognised functions that Skytility cannot manage through Settings, HUD Editor, classification, or a combination of these. Fully supported functions are hidden. The report does not change provider values, and completely unknown future structures are not assigned guessed names.
 
 ## Client-only and safety boundary
 
-QCA runs on the client. It uses received chat, scoreboard and Tab data, loaded entities, visible menus and local input. It does not automate movement, combat or fishing. Review the optional actions below before enabling them.
+Skytility runs on the client. It uses received chat, scoreboard and Tab data, loaded entities, visible menus and local input. It does not automate movement, combat or fishing. Review the optional actions below before enabling them.
 
-- **Hypixel Mod API** is bundled. Hello and Location establish session context. Admission checks can request fresh PartyInfo. QCA contains no Hypixel application key.
-- **Dungeon Player Quick View** sends the joining player’s Minecraft name and optional floor to `api.qcloudy.net`. The Shard Planner uses this service for market snapshots. QCA does not send your Minecraft credentials, chat history or mod list to this service.
-- **Update notices** in Beta and Release check `www.qcloudy.net` at most once per launch after joining a world. Only a newer stable Release for your game version triggers a local message. Alpha skips the check. QCA never installs or downloads a JAR automatically.
-- HTTPS services can observe your IP address and QCA User-Agent. Read the [privacy notes](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/PRIVACY.md) for request and retention details.
+- **Hypixel Mod API** is bundled. Hello and Location establish session context. Admission checks can request fresh PartyInfo. Skytility contains no Hypixel application key.
+- **Dungeon Player Quick View** sends the joining player’s Minecraft name and optional floor to `api.qcloudy.net`. The Shard Planner uses this service for market snapshots. Skytility does not send your Minecraft credentials, chat history or mod list to this service.
+- **Update notices** in Beta and Release check `www.qcloudy.net` at most once per launch after joining a world. Only a newer stable Release for your game version triggers a local message. Alpha skips the check. Skytility never installs or downloads a JAR automatically.
+- HTTPS services can observe your IP address and the mod’s User-Agent. Read the [privacy notes](https://github.com/northwestcloudy/Skytility/blob/main/docs/PRIVACY.md) for request and retention details.
 
 Passive rendering is not the same as official approval. Entity outlines, beacons, wall overlays, and movement projections can make received information easier to see and may carry greater policy risk. Every Minecraft modification is used at the player's own risk. Review the current [Hypixel Allowed Modifications guide](https://support.hypixel.net/hc/en-us/articles/6472550754962-Hypixel-Allowed-Modifications) and [Hypixel SkyBlock Rules](https://support.hypixel.net/hc/en-us/articles/4508088842898-Hypixel-SkyBlock-Rules).
 
-See the full [client data-flow and compliance inventory](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE.md).
+See the full [client data-flow and compliance inventory](https://github.com/northwestcloudy/Skytility/blob/main/docs/COMPLIANCE.md).
 
 ## Commands and outbound actions
 
 | User action | Result | Server payload |
 |---|---|---|
-| `/qca`, `/qc` | Opens local QCA settings | None |
+| `/qca`, `/qc` and, in the development build, `/skytility` | Opens local settings | None |
 | `/qshard [English query]` | Opens the local offline Shard Guide | None |
 | `/cake`, `/centurycakeeffect` | Show local Century Cake timers | None |
 | `/qcawolf status` | Show Wolf Slayer diagnostics | None |
@@ -351,14 +369,14 @@ Local data includes the following files in your instance’s `config` folder.
 
 The old `autumecloudyaddition.json` is read once for migration. Writes use a temporary file and atomic replacement when supported.
 
-Remote Dungeon Profile cards stay in memory. QCA does not save session credentials or chat history.
+Remote Dungeon Profile cards stay in memory. Skytility does not save session credentials or chat history.
 
 ## Compatibility and troubleshooting
 
 ### The game does not start
 
 - Check the Minecraft version, Java 25 and both dependency versions in the [installation table](#installation).
-- Remove duplicate/older QCA JARs.
+- Remove duplicate/older Skytility JARs.
 - Do not put the `-sources.jar` in the mods folder as the playable file.
 
 ### A HUD or edit box is missing
@@ -375,17 +393,17 @@ A missing or stale Bazaar quote can make a price route unavailable. Try again la
 
 ### A third-party provider does not appear
 
-Under **General → Supported Mods**, enable the appropriate editor and confirm **Refresh**. Check **Compatibility Gaps** for unsupported settings. Opening QCA alone does not rescan providers.
+Under **General → Supported Mods**, enable the appropriate editor and confirm **Refresh**. Check **Compatibility Gaps** for unsupported settings. Opening Skytility alone does not rescan providers.
 
 ### A native icon looks different from the bundled Shard icon
 
-When QCA has already received a matching real ItemStack, it lets Minecraft render that stack so resource-pack/server presentation can take priority. Unseen catalog entries use the bundled offline per-ID icon.
+When Skytility has already received a matching real ItemStack, it lets Minecraft render that stack so resource-pack/server presentation can take priority. Unseen catalog entries use the bundled offline per-ID icon.
 
 ## Reporting a bug
 
-Open a [GitHub Issue](https://github.com/northwestcloudy/QCloudy-Addition/issues) and include:
+Open a [GitHub Issue](https://github.com/northwestcloudy/Skytility/issues) and include:
 
-- QCA version and exact filename
+- Skytility version and exact filename
 - Minecraft, Fabric Loader, Fabric API, and Java versions
 - Complete installed mod list with versions
 - Language and GUI Scale
@@ -393,7 +411,7 @@ Open a [GitHub Issue](https://github.com/northwestcloudy/QCloudy-Addition/issues
 - Expected result and actual result
 - Screenshot or short video for UI/rendering problems
 - `latest.log`, and the crash report when a crash occurred
-- Whether the issue still happens with only Fabric API and QCA installed
+- Whether the issue still happens with only Fabric API and Skytility installed
 
 Do not include access tokens, session identifiers, private chat, or other secrets.
 
@@ -401,14 +419,14 @@ Do not include access tokens, session identifiers, private chat, or other secret
 
 Both 0.3.13 builds passed 684 automated tests and 27 isolated client scenarios each, including ten consecutive simulated cocoon revivals. Live Hypixel gameplay and full modpack compatibility remain unverified.
 
-Automated tests and archive checks do not replace an authenticated Hypixel regression, every GUI Scale, every resource pack, or every future modpack combination. See the current [validation report](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/VALIDATION.md) for the exact tested boundary.
+Automated tests and archive checks do not replace an authenticated Hypixel regression, every GUI Scale, every resource pack, or every future modpack combination. See the current [validation report](https://github.com/northwestcloudy/Skytility/blob/main/docs/VALIDATION.md) for the exact tested boundary.
 
 Project documentation:
 
-- [Changelog](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG.md)
-- [Feature specification](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/FEATURES.md)
-- [Implementation and data flow](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/IMPLEMENTATION.md)
-- [Compliance inventory](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE.md)
-- [Third-party notices](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/THIRD_PARTY_NOTICES.md)
+- [Changelog](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG.md)
+- [Feature specification](https://github.com/northwestcloudy/Skytility/blob/main/docs/FEATURES.md)
+- [Implementation and data flow](https://github.com/northwestcloudy/Skytility/blob/main/docs/IMPLEMENTATION.md)
+- [Compliance inventory](https://github.com/northwestcloudy/Skytility/blob/main/docs/COMPLIANCE.md)
+- [Third-party notices](https://github.com/northwestcloudy/Skytility/blob/main/THIRD_PARTY_NOTICES.md)
 
-QCloudy_Addition source code is licensed under the **GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)**. Reviewed offline facts/assets and their licenses are documented in `THIRD_PARTY_NOTICES.md`, including the Hypixel SkyBlock Wiki and MIT-licensed SkyShards icon data. The running mod does not contact those sources.
+Skytility source code is licensed under the **GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)**. Reviewed offline facts/assets and their licenses are documented in `THIRD_PARTY_NOTICES.md`, including the Hypixel SkyBlock Wiki and MIT-licensed SkyShards icon data. The running mod does not contact those sources.

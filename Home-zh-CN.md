@@ -1,22 +1,25 @@
 # Skytility Wiki（简体中文）
 
-[English](https://github.com/northwestcloudy/QCloudy-Addition/wiki/Home) · [下载已发布版本](https://github.com/northwestcloudy/QCloudy-Addition/releases) · [反馈问题](https://github.com/northwestcloudy/QCloudy-Addition/issues)
+[English](https://github.com/northwestcloudy/Skytility/wiki/Home) · [Modrinth](https://modrinth.com/mod/skytility) · [下载已发布版本](https://github.com/northwestcloudy/Skytility/releases) · [反馈问题](https://github.com/northwestcloudy/Skytility/issues)
 
-![QCloudy_Addition 图标](https://raw.githubusercontent.com/northwestcloudy/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
+![Skytility 图标](https://raw.githubusercontent.com/northwestcloudy/Skytility/main/src/main/resources/assets/qcloudy_addition/icon.png)
 
-QCloudy_Addition（QCA）是仅在客户端运行的 Hypixel SkyBlock Fabric 模组。你可以用它规划 Shard 合成路线、在地牢转场时查看出战宠物、追踪岛屿天气和调整 HUD。按 **O** 打开设置，界面支持英文和简体中文。
+Skytility（原 QCloudy Addition，简称 QCA）是仅在客户端运行的 Hypixel SkyBlock Fabric 模组。你可以用它规划 Shard 合成路线、在地牢转场时查看出战宠物、追踪岛屿天气和调整 HUD。按 **O** 打开设置，界面支持英文和简体中文。
 
-> **本指南适用于 0.3.13，支持 Minecraft 26.2 与 26.3。** 已公开的安装包以 [GitHub Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) 为准。旧版本的安装要求可能不同。
+> **更名与配置**　0.3.13 正式版的文件名仍使用原名。Skytility 沿用相同的 Fabric ID，直接读取已有的 `config/qcloudy_addition.json`。升级时保留配置，替换旧 JAR，两个名称的安装包只留一份。
+>
+> **本指南适用于 0.3.13，支持 Minecraft 26.2 与 26.3。** 已公开的安装包以 [GitHub Releases](https://github.com/northwestcloudy/Skytility/releases) 为准。旧版本的安装要求可能不同。
 >
 > **狼 Slayer 辅助**在新配置中默认关闭。它会使用隐身 Boss 的位置判断可见的附身狼，可能违反服务器规则。从 Alpha 升级后请[核对开关状态](#slayer)。
 
-QCA 是独立社区项目，与 Hypixel、Mojang、Microsoft 及兼容模组的作者均无隶属或官方认可关系。
+Skytility 是独立社区项目，与 Hypixel、Mojang、Microsoft 及兼容模组的作者均无隶属或官方认可关系。
 
 > **实验功能**　统一设置编辑和统一 HUD 编辑默认关闭。开启前请备份设置，其他模组更新后请在原模组的编辑器中核对修改。
 
 ## 目录
 
 - [安装](#安装)
+- [开发版功能](#开发版功能)
 - [自 Release 0.3.9 以来的变化](#自-release-039-以来的变化)
 - [打开模组](#打开模组)
 - [设置、语言与 HUD 编辑](#设置语言与-hud-编辑)
@@ -33,7 +36,7 @@ QCA 是独立社区项目，与 Hypixel、Mojang、Microsoft 及兼容模组的�
 
 ## 安装
 
-两个版本都需要 **Java 25**。下表列出 QCA 0.3.13 对各版本的最低依赖要求。
+两个版本都需要 **Java 25**。下表列出 QCloudy Addition 0.3.13 对各版本的最低依赖要求。
 
 | Minecraft | Fabric Loader | Fabric API | 安装 JAR |
 | --- | --- | --- | --- |
@@ -41,32 +44,45 @@ QCA 是独立社区项目，与 Hypixel、Mojang、Microsoft 及兼容模组的�
 | 26.3 | 0.20.1 | 0.166.2+26.3 | `QCloudy_Addition-0.3.13+26.3-Release.jar` |
 
 1. 安装与 Minecraft 版本对应的 Fabric Loader 和 Fabric API。
-2. 在 [Releases](https://github.com/northwestcloudy/QCloudy-Addition/releases) 中展开 **Assets**，确认该版本提供对应的安装包。使用 26.1.2 的玩家请选明确支持该版本的历史构建。
-3. 在游戏实例的 `mods` 文件夹中只保留一份匹配的 QCA 安装 JAR。升级时移出旧包，源码包 `-sources.jar` 请放在 `mods` 之外。
+2. 在 [Releases](https://github.com/northwestcloudy/Skytility/releases) 中展开 **Assets**，确认该版本提供对应的安装包。使用 26.1.2 的玩家请选明确支持该版本的历史构建。
+3. 在游戏实例的 `mods` 文件夹中只保留一份与游戏版本匹配的安装包。升级时移出旧包，源码包 `-sources.jar` 请放在 `mods` 之外。
 4. 启动游戏，按 **O** 打开设置。26.3 版保留原有快捷键设置。
 
-QCA 独立运行不需要 SkyHanni、Skyblocker、Firmament、BabyZombieAddons、Feesh 或 Mod Menu。Mod Menu 只会额外提供一个进入 QCA 设置的入口。
+Skytility 独立运行不需要 SkyHanni、Skyblocker、Firmament、BabyZombieAddons、Feesh 或 Mod Menu。Mod Menu 只会额外提供一个进入 Skytility 设置的入口。
+
+## 开发版功能
+
+**Skytility `0.3.14-alpha21+26.3` · Minecraft 26.3**。以下内容供 Alpha 测试用户参考。上方的 0.3.13 正式版尚未包含这些改动。
+
+- **玩家外观**　可分别调整第三人称头身比例和第一人称双手位置。自己的第三人称名牌随模型高度移动。
+- **名牌过滤**　可隐藏普通生物名牌，保留 Boss、小 Boss 和已识别的任务目标。狼 Slayer 另有独立开关，可隐藏召唤狼名牌和归属行，保留本体名称与血量。
+- **Fairy Soul 点位**　原开关新增 Hub、Golemforge 和 Deep Caverns 三个区域。
+- **外置资源包**　在「选项 → 资源包」启用已适配的 `.qca.zip` 或 `.qca` 包，可以精简 SkyBlock 箱式菜单，保留按钮、输入格和背包。
+- **快捷指令**　`/cave` 和 `/warp cave` 会发送 `/warp restless_cave`。开启「中键执行 /ld」后，在没有打开任何界面时按一下中键即可执行一次 `/ld`。
+- **[F7/M7 终端](#地牢)**　开启「终端中键点击」后，Name 的普通左键和右键均可转为中键。Match 保留左右键正反向切色。
+
+[开发版功能总览](https://github.com/northwestcloudy/Skytility/blob/main/docs/FEATURES_zh_CN.md) · [逐版更新记录](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG_zh_CN.md)
 
 ## 自 Release 0.3.9 以来的变化
 
 - **地牢**新增入队资料卡、逐层入队规则、独立的 F7/M7 终端开关和同局重连宠物恢复。
 - **狼 Slayer** 用一个开关控制本人可见 Boss 与 Sven T5 附身狼的高亮。每次触发结茧后重新核对 Boss 归属。
-- **岛屿天气**结合 11 个岛屿的计分板图标判断天气。Shard Lab 包含 324 个 Shard，支持使用 QCloudy 市场价格。
+- **岛屿天气**结合 11 个岛屿的计分板图标判断天气。Shard Lab 包含 324 个 Shard，可从 `api.qcloudy.net` 获取 Bazaar 价格。
 - **聊天与组队**支持频道切换、接受邀请、指令权限与白名单。战斗设置新增免死提醒和独立冷却显示。
 - **版本提醒**仅推荐适配当前 Minecraft 的更新正式版。0.3.9 尚未内置此检查，升级需要手动下载安装。
 - 0.3.13 使用 Minecraft 原有的方块模型加载方式，未内置实验性的末地资源包。
 
-详细历史见[中文更新日志](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG_zh_CN.md)。
+详细历史见[中文更新日志](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG_zh_CN.md)。
 
 ## 打开模组
 
 可以通过以下方式打开设置：
 
-- 默认按 `O`。可以在 **控制 → 按键绑定 → QCloudy_Addition** 中重新绑定。
+- 默认按 `O`。0.3.13 可在 **控制 → 按键绑定 → QCloudy Addition** 中重新绑定。开发版的分类名为 **Skytility**。
 - 输入 `/qca` 或 `/qc`。
-- 安装 Mod Menu 后，从 Mod Menu 中打开 QCA。
+- 在 Mod Menu 中选择 **QCloudy_Addition**（0.3.13）或 **Skytility**（开发版）。
 
-以上两个斜杠命令都是本地客户端命令。只有在对应名称没有被其他客户端命令占用时才会注册；它们只打开本地界面，不会发送给 Hypixel。
+从 `0.3.14-alpha20+26.3` 起，开发版还支持 `/skytility`。这些设置命令仅在名称未被其他客户端命令占用时注册，只打开本地界面，不会发送给 Hypixel。
 
 输入 `/qshard [英文搜索内容]` 可以打开离线 Attribute Shard 指南，并预先填入搜索内容。
 
@@ -104,9 +120,9 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 ### 语言
 
-模组默认显示英文，可在 QCA 设置中切换为简体中文。
+模组默认显示英文，可在 Skytility 设置中切换为简体中文。
 
-语言选项只翻译 QCA 自己的界面。Hypixel 提供的物品、任务、地点、宠物、皮肤、宠物配件，以及玩家重命名的 HOTM 预设都会保留客户端收到的原始名称。这样可以避免错误翻译，也能保证搜索与游戏内名称一致。
+语言选项只翻译 Skytility 自己的界面。Hypixel 提供的物品、任务、地点、宠物、皮肤、宠物配件，以及玩家重命名的 HOTM 预设都会保留客户端收到的原始名称。这样可以避免错误翻译，也能保证搜索与游戏内名称一致。
 
 ### 编辑 HUD
 
@@ -125,8 +141,8 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 ### 通用
 
-- **界面动画**控制 QCA 本地菜单的过渡动画。
-- **预警总静音**可以统一关闭 QCA 的警告声音，而不强制关闭所有视觉提示。
+- **界面动画**控制 Skytility 本地菜单的过渡动画。
+- **预警总静音**可以统一关闭 Skytility 的警告声音，而不强制关闭所有视觉提示。
 - **手动重连**在连接失败与断开连接界面添加一个正常大小的“重连”按钮。只有玩家点击后才会连接，没有倒计时、循环或自动重试。
 - **聊天偷窥**在按住自定义按键或组合键时临时展开已经收到的聊天记录。鼠标滚轮可以选择滚动聊天，或继续控制快捷栏。
 
@@ -153,7 +169,7 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 - **Attribute Shard 指南与规划器**支持离线浏览 324 个 Shard、直接配方、用途、多步规划、仓库和 Fusion Lines，详见下方独立章节。
 - **物品时间戳**显示客户端观察到的物品创建时间。
 - **保存光标位置**为支持的菜单恢复设定的鼠标位置。
-- **AOTE/AOTV 声音**可以让 Instant Transmission 与 Etherwarp 保留原声或改用本地声音预设，音量为 0–100%，默认 64%。QCA 不改变传送距离、冷却、移动、数据包或物品使用逻辑。
+- **AOTE/AOTV 声音**可以让 Instant Transmission 与 Etherwarp 保留原声或改用本地声音预设，音量为 0–100%，默认 64%。Skytility 不改变传送距离、冷却、移动、数据包或物品使用逻辑。
 
 已移除通用菜单中键转换、槽位锁定和 Storage 覆盖。[F7/M7 终端开关](#地牢)独立控制，只适用于指定原版容器。
 
@@ -171,10 +187,12 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 **入队规则**可在 F1–F7 与 M1–M7 分别配置。Entrance 只显示卡片。可按楼层设置最低通关次数、禁止重复职业、最快时间、平均 Secrets、Magical Power 和装备要求。每条规则和自动操作总开关均默认关闭。开启自动移除需要确认。
 
-- QCA 先核对本人的招募、发布楼层和新成员。职业证据不足只会阻止重复职业（DUPE）判断。仅缺少信息不会踢人。
-- 若另有独立规则明确失败，QCA 仍需复核招募、楼层、生效的规则和当前会话，并通过最新 PartyInfo 确认你仍是队长且新人仍在队伍内，才能发送一次踢人指令。
+- Skytility 先核对本人的招募、发布楼层和新成员。职业证据不足只会阻止重复职业（DUPE）判断。仅缺少信息不会踢人。
+- 若另有独立规则明确失败，Skytility 仍需复核招募、楼层、生效的规则和当前会话，并通过最新 PartyInfo 确认你仍是队长且新人仍在队伍内，才能发送一次踢人指令。
 
-**地牢 → 终端 → 终端中键点击**独立控制，默认关闭。仅在确认 F7/M7 的原版终端中，空光标对有物品的题目槽位按一次普通左键，才会替换为一次中键。支持 Order、Name、Panes、Same Color/Rubix 和 Melody。Color、右键、Shift 点击、拖拽和背包格不变。答案与时机由你决定，其他模组的自定义终端界面可能不适用。
+**地牢 → 终端 → 终端中键点击**默认关闭。以下规则适用于 0.3.13 正式版。仅在确认 F7/M7 的原版终端中，空光标对有物品的题目槽位按一次普通左键，才会替换为一次中键。支持 Order、Name、Panes、Same Color/Rubix 和 Melody。Color、右键、Shift 点击、拖拽和背包格不变。答案与时机由你决定，其他模组的自定义终端界面可能不适用。
+
+> **开发版差异**　从 0.3.14 Alpha 19 起，Match（Same Color / Rubix）保留原生左右键，分别正向和反向切色。从 Alpha 21 起，首字母终端 Name（`What starts with`）的五行和六行布局均支持普通左键或右键转一次中键。其他终端不转换右键。
 
 ### Slayer
 
@@ -182,7 +200,7 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 - **P1** 先用轮廓预告可能的附身狼，确认后再给目标染上青色。
 - **P2** 独立判断落点，兼容位置和血量以不同顺序更新。不会画出隐身本体，检测到遮挡时暂停高亮。
-- **蜘蛛腰带（The Primordial）** 可连续触发结茧。最近确认过本人的 Boss 且收到结茧专属提示时，QCA 会清除旧目标，最多等待 15 秒。新目标必须是同阶可见 Boss，且本人名牌匹配。
+- **蜘蛛腰带（The Primordial）** 可连续触发结茧。最近确认过本人的 Boss 且收到结茧专属提示时，Skytility 会清除旧目标，最多等待 15 秒。新目标必须是同阶可见 Boss，且本人名牌匹配。
 - **从 Alpha 升级**时，原先任一高亮已生效，就会开启整项辅助。旧总开关关闭或只开过 HUD 的配置保持关闭。
 
 > **服规风险**　该功能在新配置中默认关闭。它会使用隐身 Boss 的位置，可能违反服务器规则。使用 Gyrokinetic Wand 聚怪也可能造成误判。若要避免风险，请保持关闭。
@@ -200,7 +218,7 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 ### 耕种
 
-已安装外部模组中通过实时能力检测的 Garden 与 Farming 功能会显示在这里。QCA 只合并真正等价的功能；即使价格提示、利润统计和任务追踪都与 Farming 有关，它们也不会被错误合并成同一个开关。
+已安装外部模组中通过实时能力检测的 Garden 与 Farming 功能会显示在这里。Skytility 只合并真正等价的功能；即使价格提示、利润统计和任务追踪都与 Farming 有关，它们也不会被错误合并成同一个开关。
 
 ### 砍树
 
@@ -219,7 +237,7 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 - 它把附近收到的准确 `!!!` 标记与本地玩家的水钓浮标，或范围受限的 Hypixel 岩浆钓鱼浮标表现进行关联。
 - 每根鱼竿只播放一次内置 Ciallo 声音，音量 0–100%，默认 64%。
 - 收杆不会再次播放，也不会重新触发本次提示。
-- QCA 永远不会自动抛竿或收杆。
+- Skytility 永远不会自动抛竿或收杆。
 
 ### 狩猎
 
@@ -242,7 +260,7 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 ### Rift
 
-该分类预留给能够通过实时能力检测的兼容外部功能。没有发现可安全使用的实现时，QCA 会隐藏对应分组。
+该分类预留给能够通过实时能力检测的兼容外部功能。没有发现可安全使用的实现时，Skytility 会隐藏对应分组。
 
 ### 活动
 
@@ -250,7 +268,7 @@ Safari 是狩猎下的可折叠分组，Garden 属于 Farming，Crimson Isle 与
 
 ## Attribute Shard 指南与规划器
 
-Shard 系统完全是只读信息工具。QCA 不会点击 Fusion 菜单、选择产物、移动物品、发送 `/hb` 或执行任何 Fusion。
+Shard 系统完全是只读信息工具。Skytility 不会点击 Fusion 菜单、选择产物、移动物品、发送 `/hb` 或执行任何 Fusion。
 
 ### 指南
 
@@ -283,7 +301,7 @@ Shard 系统完全是只读信息工具。QCA 不会点击 Fusion 菜单、选�
 
 ## 兼容 SkyBlock 模组的统一控制
 
-QCA 可从以下已安装模组中识别支持的设置与 HUD。
+Skytility 可从以下已安装模组中识别支持的设置与 HUD。
 
 - SkyHanni
 - Skyblocker
@@ -291,42 +309,42 @@ QCA 可从以下已安装模组中识别支持的设置与 HUD。
 - BabyZombieAddons
 - Feesh
 
-这些模组都是可选项，不是 QCA 的编译或运行依赖。
+这些模组都是可选项，不是 Skytility 的编译或运行依赖。
 
 > **请谨慎使用：**两个统一编辑器都是实验性概念测试，并非稳定兼容承诺，且默认关闭。请保留配置备份，并在提供方原生编辑器中核对任何重要设置或 HUD 改动。
 
-Feesh 适配会配对其实时公开委托属性 getter/setter，并通过 Feesh 自己的路径保存。只有已启用、条件成立且存在内容的 Overlay 才会进入“编辑 HUD”，QCA 会正确换算 LEFT/CENTER/RIGHT 锚点，并编辑缩放/对齐及调用 Feesh 原生持久化。含义不明确的设置或变化的 HUD 契约会被省略，只显示在“兼容性缺失报告”中。
+Feesh 适配会配对其实时公开委托属性 getter/setter，并通过 Feesh 自己的路径保存。只有已启用、条件成立且存在内容的 Overlay 才会进入“编辑 HUD”，Skytility 会正确换算 LEFT/CENTER/RIGHT 锚点，并编辑缩放/对齐及调用 Feesh 原生持久化。含义不明确的设置或变化的 HUD 契约会被省略，只显示在“兼容性缺失报告”中。
 
-“通用”中有两个相互独立的总开关。“统一设置编辑”控制第三方设置的探测与编辑；“统一 HUD 编辑”控制第三方 HUD 的探测、位置与缩放编辑。两者均默认关闭。每一次提供方扫描都必须经过第二次确认：首次开启但没有有效会话快照时，以及每一次 Refresh，都会先显示对应范围的确认窗口。取消首次确认会保持总开关关闭；取消 Refresh 会保留上一份有效快照；重启后恢复为开启的开关不会静默扫描。确认后才会打开可视化进度页。设置页只显示设置数量，HUD 页只显示 HUD 数量，不显示未安装模组。两个开关都关闭时会取消待处理工作并卸载会话快照，不会关闭 QCA 自身设置或 HUD。
+“通用”中有两个相互独立的总开关。“统一设置编辑”控制第三方设置的探测与编辑；“统一 HUD 编辑”控制第三方 HUD 的探测、位置与缩放编辑。两者均默认关闭。每一次提供方扫描都必须经过第二次确认：首次开启但没有有效会话快照时，以及每一次 Refresh，都会先显示对应范围的确认窗口。取消首次确认会保持总开关关闭；取消 Refresh 会保留上一份有效快照；重启后恢复为开启的开关不会静默扫描。确认后才会打开可视化进度页。设置页只显示设置数量，HUD 页只显示 HUD 数量，不显示未安装模组。两个开关都关闭时会取消待处理工作并卸载会话快照，不会关闭 Skytility 自身设置或 HUD。
 
-当多个受支持模组实现完全相同的功能时，QCA 只显示一张功能卡片。二级菜单最上方是提供者选择。比如选择 SkyHanni 后，该卡片将控制 SkyHanni 对应实现；开启时只关闭其他模组中定义完全一致的功能。然后同一个二级菜单会显示该 SkyHanni 功能中可以安全编辑的原生设置。
+当多个受支持模组实现完全相同的功能时，Skytility 只显示一张功能卡片。二级菜单最上方是提供者选择。比如选择 SkyHanni 后，该卡片将控制 SkyHanni 对应实现；开启时只关闭其他模组中定义完全一致的功能。然后同一个二级菜单会显示该 SkyHanni 功能中可以安全编辑的原生设置。
 
-QCA 直接修改已加载提供者的本地实时配置对象，并调用该模组自己的保存方式。它不会修改未加载模组的原始配置文件。已识别的布尔值、枚举、范围数值、HUD 位置和缩放可以在 QCA 中显示；不安全或复杂的颜色/热键对象仍保留在对应模组自己的编辑器中。
+Skytility 直接修改已加载提供者的本地实时配置对象，并调用该模组自己的保存方式。它不会修改未加载模组的原始配置文件。已识别的布尔值、枚举、范围数值、HUD 位置和缩放可以在 Skytility 中显示；不安全或复杂的颜色/热键对象仍保留在对应模组自己的编辑器中。
 
 启用 HUD 总开关后，提供者拥有的 HUD 才会出现在 **编辑 HUD** 中，并标明来源模组；松开鼠标时才写入修改。
 
-提供方版本号不再作为白名单。只有玩家明确确认首次扫描或 Refresh 后，QCA 才会探测已安装提供方中能够识别的配置与保存能力；普通打开设置菜单或编辑器不会扫描。分类先使用原生路径和已验证规则，只有剩余未分类元数据进入固定本地分类器；置信度不足就不分类。因此普通版本更新后，结构仍兼容的原有功能可继续编辑；无法安全理解的新结构会被省略。提供方未安装或必需根对象/保存契约缺失时会安全关闭对应适配器，不影响 QCA 自身功能。
+提供方版本号不再作为白名单。只有玩家明确确认首次扫描或 Refresh 后，Skytility 才会探测已安装提供方中能够识别的配置与保存能力；普通打开设置菜单或编辑器不会扫描。分类先使用原生路径和已验证规则，只有剩余未分类元数据进入固定本地分类器；置信度不足就不分类。因此普通版本更新后，结构仍兼容的原有功能可继续编辑；无法安全理解的新结构会被省略。提供方未安装或必需根对象/保存契约缺失时会安全关闭对应适配器，不影响 Skytility 自身功能。
 
-**通用 → 兼容模组** 下的 **兼容性缺失报告** 是只读信息卡，不属于功能。它没有开关或启用条，鼠标左键或右键都能打开。报告读取最近一次完成的快照并按已安装模组分组，只显示 QCA 已经明确识别、但无法通过“设置”“HUD 编辑”“分类”或其组合统一管理的功能；能够正常管理的功能不会显示。检查不会改变提供方数值，也不会给完全未知的未来结构随意编造名称。
+**通用 → 兼容模组** 下的 **兼容性缺失报告** 是只读信息卡，不属于功能。它没有开关或启用条，鼠标左键或右键都能打开。报告读取最近一次完成的快照并按已安装模组分组，只显示 Skytility 已经明确识别、但无法通过“设置”“HUD 编辑”“分类”或其组合统一管理的功能；能够正常管理的功能不会显示。检查不会改变提供方数值，也不会给完全未知的未来结构随意编造名称。
 
 ## 纯客户端与安全边界
 
-QCA 在客户端运行，使用已收到的聊天、计分板、Tab、已加载实体、可见菜单与本地输入。它不会自动移动、战斗或钓鱼。开启可选功能前，请了解下方列出的对外操作。
+Skytility 在客户端运行，使用已收到的聊天、计分板、Tab、已加载实体、可见菜单与本地输入。它不会自动移动、战斗或钓鱼。开启可选功能前，请了解下方列出的对外操作。
 
 - **Hypixel Mod API** 已随包提供。Hello 与 Location 用于确认会话，入队规则可请求新的 PartyInfo。模组内不包含 Hypixel 应用密钥。
-- **地牢玩家快速查看**会将新成员的 Minecraft 名称与可选的楼层信息发往 `api.qcloudy.net`。Shard 规划器也会从该服务请求市场快照。QCA 不会向该服务发送你的 Minecraft 凭据、聊天记录或模组列表。
-- **更新提醒**在 Beta 和 Release 每次启动后首次进入世界时，最多向 `www.qcloudy.net` 查询一次。只有匹配当前游戏版本且更新的正式版才会触发本地提示。Alpha 跳过检查。QCA 不会自动下载或安装 JAR。
-- HTTPS 服务端可看到 IP 地址和 QCA User-Agent。请求与数据保留细节见[隐私说明](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/PRIVACY_zh_CN.md)。
+- **地牢玩家快速查看**会将新成员的 Minecraft 名称与可选的楼层信息发往 `api.qcloudy.net`。Shard 规划器也会从该服务请求市场快照。Skytility 不会向该服务发送你的 Minecraft 凭据、聊天记录或模组列表。
+- **更新提醒**在 Beta 和 Release 每次启动后首次进入世界时，最多向 `www.qcloudy.net` 查询一次。只有匹配当前游戏版本且更新的正式版才会触发本地提示。Alpha 跳过检查。Skytility 不会自动下载或安装 JAR。
+- HTTPS 服务端可看到 IP 地址和模组的 User-Agent。请求与数据保留细节见[隐私说明](https://github.com/northwestcloudy/Skytility/blob/main/docs/PRIVACY_zh_CN.md)。
 
 “被动渲染”不等于“官方批准”。实体轮廓、信标、墙体覆盖和移动预测会让客户端已经收到的信息更容易观察，因此政策风险相对更高。所有 Minecraft 模组均由玩家自行承担使用风险。请阅读最新的 [Hypixel Allowed Modifications](https://support.hypixel.net/hc/en-us/articles/6472550754962-Hypixel-Allowed-Modifications) 与 [Hypixel SkyBlock Rules](https://support.hypixel.net/hc/en-us/articles/4508088842898-Hypixel-SkyBlock-Rules)。
 
-完整表格见[客户端数据流与合规清单](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE_zh_CN.md)。
+完整表格见[客户端数据流与合规清单](https://github.com/northwestcloudy/Skytility/blob/main/docs/COMPLIANCE_zh_CN.md)。
 
 ## 命令与对外操作
 
 | 玩家操作 | 结果 | 发往服务器的内容 |
 |---|---|---|
-| `/qca`、`/qc` | 打开本地 QCA 设置 | 无 |
+| `/qca`、`/qc`，开发版还支持 `/skytility` | 打开本地设置 | 无 |
 | `/qshard [英文搜索内容]` | 打开本地离线 Shard 指南 | 无 |
 | `/cake`、`/centurycakeeffect` | 打开本地 Century Cake 计时 | 无 |
 | `/qcawolf status` | 查看本地狼 Slayer 状态 | 无 |
@@ -351,14 +369,14 @@ QCA 在客户端运行，使用已收到的聊天、计分板、Tab、已加载�
 
 旧版 `autumecloudyaddition.json` 只读取一次用于迁移。保存时会先写临时文件，并在系统支持时进行原子替换。
 
-远端地牢资料卡只保存在内存中。QCA 不保存登录凭据或聊天记录。
+远端地牢资料卡只保存在内存中。Skytility 不保存登录凭据或聊天记录。
 
 ## 兼容性与故障排查
 
 ### 游戏无法启动
 
 - 按[安装表](#安装)核对 Minecraft 版本、Java 25、Fabric Loader 与 Fabric API。
-- 删除重复或旧版 QCA JAR。
+- 删除重复或旧版 Skytility JAR。
 - 不要把 `-sources.jar` 当作可运行模组放入 `mods`。
 
 ### HUD 或 HUD 编辑框没有出现
@@ -375,17 +393,17 @@ Bazaar 报价缺失或过期时，部分价格路线可能不可用。可稍后�
 
 ### 外部模组提供者没有出现
 
-在「通用 → 兼容模组」开启对应编辑器并确认刷新。可在「兼容性缺失报告」查看暂不支持的设置。单独打开 QCA 不会重新扫描。
+在「通用 → 兼容模组」开启对应编辑器并确认刷新。可在「兼容性缺失报告」查看暂不支持的设置。单独打开 Skytility 不会重新扫描。
 
 ### 真实物品图标与内置 Shard 图标不同
 
-如果 QCA 已经收到匹配的真实 ItemStack，会优先让 Minecraft 渲染真实物品，使服务器或材质包表现生效；从未观察过的目录条目使用内置的对应 ID 离线图标。
+如果 Skytility 已经收到匹配的真实 ItemStack，会优先让 Minecraft 渲染真实物品，使服务器或材质包表现生效；从未观察过的目录条目使用内置的对应 ID 离线图标。
 
 ## 报告 Bug
 
-请创建 [GitHub Issue](https://github.com/northwestcloudy/QCloudy-Addition/issues)，并提供：
+请创建 [GitHub Issue](https://github.com/northwestcloudy/Skytility/issues)，并提供：
 
-- QCA 版本和完整文件名
+- Skytility 版本和完整文件名
 - Minecraft、Fabric Loader、Fabric API 与 Java 版本
 - 完整模组列表及版本
 - 使用语言和 GUI Scale
@@ -393,7 +411,7 @@ Bazaar 报价缺失或过期时，部分价格路线可能不可用。可稍后�
 - 预期结果与实际结果
 - UI/渲染问题的截图或短视频
 - `latest.log`；如果崩溃，还需要 Crash Report
-- 只安装 Fabric API 与 QCA 时是否仍然发生
+- 只安装 Fabric API 与 Skytility 时是否仍然发生
 
 不要上传 Access Token、会话标识、私人聊天或其他敏感信息。
 
@@ -401,14 +419,14 @@ Bazaar 报价缺失或过期时，部分价格路线可能不可用。可稍后�
 
 0.3.13 的两个版本各通过 684 项自动化测试和 27 组隔离客户端测试，包含连续十次模拟结茧复活。尚未在 Hypixel 正式服或完整模组包环境中实测。
 
-自动测试与压缩包检查不能代替真实 Hypixel 回归、所有 GUI Scale、所有材质包和未来每一种模组组合。准确测试边界请查看[当前验证报告](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/VALIDATION_zh_CN.md)。
+自动测试与压缩包检查不能代替真实 Hypixel 回归、所有 GUI Scale、所有材质包和未来每一种模组组合。准确测试边界请查看[当前验证报告](https://github.com/northwestcloudy/Skytility/blob/main/docs/VALIDATION_zh_CN.md)。
 
 项目文档：
 
-- [更新日志](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG_zh_CN.md)
-- [完整功能定义](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/FEATURES_zh_CN.md)
-- [实现与数据流](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/IMPLEMENTATION_zh_CN.md)
-- [合规清单](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE_zh_CN.md)
-- [第三方声明](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/THIRD_PARTY_NOTICES.md)
+- [更新日志](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG_zh_CN.md)
+- [完整功能定义](https://github.com/northwestcloudy/Skytility/blob/main/docs/FEATURES_zh_CN.md)
+- [实现与数据流](https://github.com/northwestcloudy/Skytility/blob/main/docs/IMPLEMENTATION_zh_CN.md)
+- [合规清单](https://github.com/northwestcloudy/Skytility/blob/main/docs/COMPLIANCE_zh_CN.md)
+- [第三方声明](https://github.com/northwestcloudy/Skytility/blob/main/THIRD_PARTY_NOTICES.md)
 
-QCloudy_Addition 源代码采用 **GNU Lesser General Public License v3.0 or later（`LGPL-3.0-or-later`）**。经过审核的离线事实/资源及其许可证均记录在 `THIRD_PARTY_NOTICES.md` 中，其中包括 Hypixel SkyBlock Wiki 和 MIT 许可证的 SkyShards 图标数据。运行中的模组不会联系这些来源。
+Skytility 源代码采用 **GNU Lesser General Public License v3.0 or later（`LGPL-3.0-or-later`）**。经过审核的离线事实/资源及其许可证均记录在 `THIRD_PARTY_NOTICES.md` 中，其中包括 Hypixel SkyBlock Wiki 和 MIT 许可证的 SkyShards 图标数据。运行中的模组不会联系这些来源。

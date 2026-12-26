@@ -1,13 +1,13 @@
-# QCloudy_Addition Wiki
+# Skytility Wiki
 
-The English guide has moved to [Home](https://github.com/northwestcloudy/QCloudy-Addition/wiki/Home). See the current guide for 0.3.13 installation, features, party actions and network requests.
+The English guide has moved to [Home](https://github.com/northwestcloudy/Skytility/wiki/Home). See the current guide for 0.3.13 installation, features, party actions and network requests.
 
-[简体中文](https://github.com/northwestcloudy/QCloudy-Addition/wiki/Home-zh-CN) · [Published releases](https://github.com/northwestcloudy/QCloudy-Addition/releases)
+[简体中文](https://github.com/northwestcloudy/Skytility/wiki/Home-zh-CN) · [Published releases](https://github.com/northwestcloudy/Skytility/releases)
 
 <details>
 <summary>Archived guide for Alpha 2.6.15 only</summary>
 
-![QCloudy_Addition icon](https://raw.githubusercontent.com/northwestcloudy/QCloudy-Addition/main/src/main/resources/assets/qcloudy_addition/icon.png)
+![QCloudy_Addition icon](https://raw.githubusercontent.com/northwestcloudy/Skytility/main/src/main/resources/assets/qcloudy_addition/icon.png)
 
 QCloudy_Addition is an English-first, bilingual, client-only Fabric mod for Hypixel SkyBlock. It provides readable maps, task and resource HUDs, hunting and fishing cues, pet information, an offline Attribute Shard guide and planner, configurable visual helpers, and a function-first settings and HUD editor.
 
@@ -274,7 +274,7 @@ The mod contains no Hypixel API subscription, HTTP client, WebSocket, telemetry,
 
 Some passive visual helpers—such as outlines, beacons, wall overlays, and motion projections—make already-received world information easier to see and therefore carry higher policy risk. Passive rendering is not the same as official approval. Review the current [Hypixel Allowed Modifications guide](https://support.hypixel.net/hc/en-us/articles/6472550754962-Hypixel-Allowed-Modifications) and [Hypixel SkyBlock Rules](https://support.hypixel.net/hc/en-us/articles/4508088842898-Hypixel-SkyBlock-Rules), and disable any feature you are not comfortable using.
 
-For the complete per-feature data-flow table, see [COMPLIANCE.md](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/COMPLIANCE.md).
+For the complete per-feature data-flow table, see [COMPLIANCE.md](https://github.com/northwestcloudy/Skytility/blob/main/docs/COMPLIANCE.md).
 
 ## Configuration and saved data
 
@@ -340,7 +340,7 @@ Confirm that **Fishing Bite Sound** is enabled and its feature volume is above 0
 
 ## Reporting a bug
 
-Open a [GitHub Issue](https://github.com/northwestcloudy/QCloudy-Addition/issues) and include:
+Open a [GitHub Issue](https://github.com/northwestcloudy/Skytility/issues) and include:
 
 - QCloudy_Addition version and filename;
 - Minecraft, Fabric Loader, Fabric API, and Java versions;
@@ -361,16 +361,16 @@ Alpha 2.6.15 has been built and archive-checked with Java 25. The current valida
 
 These checks do **not** replace authenticated in-game testing. Before treating an Alpha as stable, the project still needs live regression across the supported providers, different GUI scales/languages, resource packs, Hypixel wording changes, latency conditions, and a full target modpack.
 
-- [Current changelog](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/CHANGELOG.md)
-- [Detailed feature specification](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/FEATURES.md)
-- [Implementation and data flow](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/IMPLEMENTATION.md)
-- [Validation report](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/docs/VALIDATION.md)
+- [Current changelog](https://github.com/northwestcloudy/Skytility/blob/main/CHANGELOG.md)
+- [Detailed feature specification](https://github.com/northwestcloudy/Skytility/blob/main/docs/FEATURES.md)
+- [Implementation and data flow](https://github.com/northwestcloudy/Skytility/blob/main/docs/IMPLEMENTATION.md)
+- [Validation report](https://github.com/northwestcloudy/Skytility/blob/main/docs/VALIDATION.md)
 
 ## License and credits
 
-QCloudy_Addition source code is licensed under **GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)**. See the repository [LICENSE](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/LICENSE) file.
+QCloudy_Addition source code is licensed under **GNU Lesser General Public License v3.0 or later (`LGPL-3.0-or-later`)**. See the repository [LICENSE](https://github.com/northwestcloudy/Skytility/blob/main/LICENSE) file.
 
-The project uses reviewed, attributed offline facts or assets from sources listed in [THIRD_PARTY_NOTICES.md](https://github.com/northwestcloudy/QCloudy-Addition/blob/main/THIRD_PARTY_NOTICES.md), including the Hypixel SkyBlock Wiki and MIT-licensed SkyShards icon data. The running mod does not contact those sources.
+The project uses reviewed, attributed offline facts or assets from sources listed in [THIRD_PARTY_NOTICES.md](https://github.com/northwestcloudy/Skytility/blob/main/THIRD_PARTY_NOTICES.md), including the Hypixel SkyBlock Wiki and MIT-licensed SkyShards icon data. The running mod does not contact those sources.
 
 QCloudy_Addition is an independent community project and is not endorsed by Hypixel, Mojang, Microsoft, SkyHanni, Skyblocker, Firmament, or BabyZombieAddons.
 
